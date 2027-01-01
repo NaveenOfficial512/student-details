@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 40px;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: green;
+            color: white;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        .delete-btn {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Details</h2>
+
+    <input type="number" id="studentId" placeholder="Enter ID">
+    <input type="text" id="studentName" placeholder="Enter Name">
+    <input type="email" id="studentEmail" placeholder="Enter Email">
+    <input type="tel" id="studentPhone" placeholder="Enter Phone Number">
+
+    <button class="submit-btn" onclick="addStudent()">Submit</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable">
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+function addStudent() {
+    let id = document.getElementById("studentId").value;
+    let name = document.getElementById("studentName").value;
+    let email = document.getElementById("studentEmail").value;
+    let phone = document.getElementById("studentPhone").value;
+
+    if (id === "" || name === "" || email === "" || phone === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("studentTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = id;
+    row.insertCell(1).innerHTML = name;
+    row.insertCell(2).innerHTML = email;
+    row.insertCell(3).innerHTML = phone;
+    row.insertCell(4).innerHTML =
+        '<button class="delete-btn" onclick="deleteStudent(this)">Delete</button>';
+
+    document.getElementById("studentId").value = "";
+    document.getElementById("studentName").value = "";
+    document.getElementById("studentEmail").value = "";
+    document.getElementById("studentPhone").value = "";
+}
+
+function deleteStudent(button) {
+    let row = button.parentElement.parentElement;
+    row.remove();
+}
+</script>
+
+</body>
+</html>
